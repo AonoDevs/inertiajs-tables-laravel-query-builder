@@ -168,7 +168,7 @@
       >
         <slot
           name="table"
-          :meta="resourceMeta"
+          :data="resourceData"
           :columns="queryBuilderProps.columns"
           :show="show"
           :sort-by="sortBy"
