@@ -39,9 +39,9 @@
             >
               <TableGlobalSearch
                 v-if="queryBuilderProps.globalSearch"
+                v-model="globalSearch"
                 class="grow"
                 :label="queryBuilderProps.globalSearch.label"
-                v-model="globalSearch"
                 :on-change="changeGlobalSearchValue"
                 :color="color"
               />
@@ -49,8 +49,8 @@
           </div>
 
           <component
-            v-if="queryBuilderProps.hasFilters || queryBuilderProps.hasSearchInputs || queryBuilderProps.hasToggleableColumns || canBeReset"
             :is="withButtonGroupedMenu ? ButtonGroup : 'div'"
+            v-if="queryBuilderProps.hasFilters || queryBuilderProps.hasSearchInputs || queryBuilderProps.hasToggleableColumns || canBeReset"
             :class="{'contents': !withButtonGroupedMenu}"
             class="ml-auto"
           >
@@ -166,7 +166,14 @@
         :reset-query="resetQuery"
         :processing="isVisiting"
       >
-        <slot name="table">
+        <slot
+          name="table"
+          :meta="resourceMeta"
+          :columns="queryBuilderProps.columns"
+          :show="show"
+          :sort-by="sortBy"
+          :header="header"
+        >
           <TableWrapper>
             <Table>
               <TableHeader>
