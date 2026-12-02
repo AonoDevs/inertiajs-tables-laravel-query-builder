@@ -1,5 +1,5 @@
 <script setup>
-import { cn } from "cn"
+import { cn } from "cn";
 
 const props = defineProps({
     class: { type: null, required: false },

@@ -73,8 +73,8 @@ import {
     DropdownMenuSubTrigger,
     DropdownMenuTrigger,
     DropdownMenuCheckboxItem
-} from "../components/ui/dropdown-menu";
-import { Button } from "../components/ui/button";
+} from "./ui/dropdown-menu";
+import { Button } from "./ui/button";
 import { Search, EllipsisVertical, X, Eye } from "@lucide/vue";
 
 const translations = getTranslations();

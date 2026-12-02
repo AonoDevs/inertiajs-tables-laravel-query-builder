@@ -95,10 +95,10 @@ import {
     DropdownMenuSeparator,
     DropdownMenuSub,
     DropdownMenuTrigger,
-} from "../components/ui/dropdown-menu";
-import { Button } from "../components/ui/button/index.js";
+} from "./ui/dropdown-menu";
+import { Button } from "./ui/button/index.js";
 import { Funnel } from "@lucide/vue";
-import { NativeSelect, NativeSelectOption } from "../components/ui/native-select/index.ts";
+import { NativeSelect, NativeSelectOption } from "./ui/native-select/index.ts";
 
 const props = defineProps({
     hasEnabledFilters: {

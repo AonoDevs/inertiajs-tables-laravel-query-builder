@@ -113,7 +113,7 @@ import {
     PaginationItem,
     PaginationNext,
     PaginationPrevious,
-} from "../components/ui/pagination";
+} from "./ui/pagination";
 import { ChevronLeftIcon, ChevronRightIcon } from "@lucide/vue";
 
 const translations = getTranslations();

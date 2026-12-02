@@ -15,7 +15,7 @@
 
 <script setup>
 import { Search } from "@lucide/vue";
-import { InputGroup, InputGroupInput, InputGroupAddon } from "../components/ui/input-group";
+import { InputGroup, InputGroupInput, InputGroupAddon } from "./ui/input-group";
 
 const model = defineModel({
   required: true,

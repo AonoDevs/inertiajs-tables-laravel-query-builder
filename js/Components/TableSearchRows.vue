@@ -41,7 +41,7 @@
 import { computed, ref, watch, nextTick } from "vue";
 import find from "lodash-es/find.js";
 import { Search, X } from "@lucide/vue";
-import { Input } from "../components/ui/input/index.js";
+import { Input } from "./ui/input/index.js";
 
 const skipUnwrap = { el: ref([]) };
 let el = computed(() => skipUnwrap.el.value);

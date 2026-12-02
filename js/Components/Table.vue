@@ -278,8 +278,8 @@ import {
     TableCell,
     TableHeader,
     TableRow,
-} from "../components/ui/table";
-import { ButtonGroup } from "../components/ui/button-group/index.js";
+} from "./ui/table";
+import { ButtonGroup } from "./ui/button-group/index.js";
 
 const emit = defineEmits(["rowClicked", "pageChanged"]);
 
