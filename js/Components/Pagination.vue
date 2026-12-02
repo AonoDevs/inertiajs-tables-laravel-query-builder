@@ -15,14 +15,17 @@
       class="flex-1 flex justify-between"
       :class="{'@3xl:hidden': hasLinks}"
     >
-      <Pagination
+      <UiPagination
         :items-per-page="pagination.per_page"
       >
         <PaginationContent class="justify-between w-full">
           <PaginationPrevious
             :disabled="!pagination.prev_page_url"
             @click="onClick(pagination.prev_page_url)"
-          />
+          >
+            <ChevronLeftIcon />
+            <span class="hidden sm:block">{{ translations.previous }}</span>
+          </PaginationPrevious>
           <PerPageSelector
             dusk="per-page-mobile"
             :value="perPage"
@@ -33,9 +36,12 @@
           <PaginationNext
             :disabled="!pagination.next_page_url"
             @click="onClick(pagination.next_page_url)"
-          />
+          >
+            <span class="hidden sm:block">{{ translations.next }}</span>
+            <ChevronRightIcon />
+          </PaginationNext>
         </PaginationContent>
-      </Pagination>
+      </UiPagination>
     </div>
 
     <!-- full pagination -->
@@ -62,7 +68,7 @@
         </p>
       </div>
       <div>
-        <Pagination
+        <UiPagination
           v-slot="{ page }"
           show-edges
           :page="pagination.current_page"
@@ -73,7 +79,7 @@
           <PaginationContent v-slot="{ items }">
             <PaginationPrevious>
               <ChevronLeftIcon />
-              <span class="hidden @3xl:block">{{ translations.previous }}</span>
+              <span class="hidden sm:block">{{ translations.previous }}</span>
             </PaginationPrevious>
 
             <template
@@ -92,11 +98,11 @@
             </template>
 
             <PaginationNext>
-              <span class="hidden @3xl:block">{{ translations.next }}</span>
+              <span class="hidden sm:block">{{ translations.next }}</span>
               <ChevronRightIcon />
             </PaginationNext>
           </PaginationContent>
-        </Pagination>
+        </UiPagination>
       </div>
     </div>
   </nav>
@@ -107,7 +113,7 @@ import PerPageSelector from "./PerPageSelector.vue";
 import { computed } from "vue";
 import { getTranslations } from "../translations.js";
 import {
-    Pagination,
+    Pagination as UiPagination,
     PaginationContent,
     PaginationEllipsis,
     PaginationItem,
