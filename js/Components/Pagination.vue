@@ -1,7 +1,7 @@
 <template>
   <nav
     v-if="hasPagination"
-    class="py-3 flex items-center justify-between"
+    class="@container py-3 flex items-center justify-between"
   >
     <p
       v-if="!hasData || pagination.total < 1"
@@ -13,12 +13,12 @@
     <div
       v-if="hasData"
       class="flex-1 flex justify-between"
-      :class="{'sm:hidden': hasLinks}"
+      :class="{'@3xl:hidden': hasLinks}"
     >
       <Pagination
         :items-per-page="pagination.per_page"
       >
-        <PaginationContent>
+        <PaginationContent class="justify-between w-full">
           <PaginationPrevious
             :disabled="!pagination.prev_page_url"
             @click="onClick(pagination.prev_page_url)"
@@ -41,7 +41,7 @@
     <!-- full pagination -->
     <div
       v-if="hasData && hasLinks"
-      class="hidden sm:flex-1 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-4"
+      class="hidden @3xl:flex-1 @3xl:flex @3xl:flex-wrap  @3xl:items-center @3xl:justify-center gap-4"
     >
       <div class="flex flex-row space-x-4 items-center grow">
         <PerPageSelector
@@ -52,7 +52,7 @@
           :color="color"
         />
 
-        <p class="hidden lg:block text-sm text-primary grow">
+        <p class="hidden @4xl:block text-sm text-primary grow">
           <span class="font-medium">{{ pagination.from }}</span>
           {{ translations.to }}
           <span class="font-medium">{{ pagination.to }}</span>
@@ -73,7 +73,7 @@
           <PaginationContent v-slot="{ items }">
             <PaginationPrevious>
               <ChevronLeftIcon />
-              <span class="hidden sm:block">{{ translations.previous }}</span>
+              <span class="hidden @3xl:block">{{ translations.previous }}</span>
             </PaginationPrevious>
 
             <template
@@ -92,7 +92,7 @@
             </template>
 
             <PaginationNext>
-              <span class="hidden sm:block">{{ translations.next }}</span>
+              <span class="hidden @3xl:block">{{ translations.next }}</span>
               <ChevronRightIcon />
             </PaginationNext>
           </PaginationContent>
